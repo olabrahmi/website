@@ -30,7 +30,7 @@ export default function Hero() {
             <span>{terms}</span>
           </span>
         </p>
-        <h1 className="type-display-1 text-ink max-w-[14ch]">
+        <h1 className="type-display-1 text-ink max-w-[9.7em]">
           {words.map((word, index) => (
             <span key={`${word}-${index}`}>
               <span style={step(index + 1)} className="rise-word">
@@ -40,7 +40,7 @@ export default function Hero() {
             </span>
           ))}
         </h1>
-        <p style={step(words.length + 1)} className="rise text-ink-muted mt-6 max-w-[46ch] text-lg">
+        <p style={step(words.length + 1)} className="rise text-ink-muted mt-6 max-w-[31.5em] text-lg">
           {hero.subline}
         </p>
         <div style={step(words.length + 2)} className="rise mt-7 flex flex-wrap items-center gap-2.5 md:justify-center">
@@ -53,7 +53,7 @@ export default function Hero() {
             <EmailIcon className="size-4" />
           </Button>
         </div>
-        <p style={step(words.length + 3)} className="rise mt-6 max-w-[46ch] text-[0.9375rem] leading-snug">
+        <p style={step(words.length + 3)} className="rise mt-6 max-w-[31.5em] text-[0.9375rem] leading-snug">
           <Link
             href={`/notes/${latestNote.slug}`}
             transitionTypes={['nav-forward']}

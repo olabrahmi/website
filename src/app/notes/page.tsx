@@ -5,7 +5,7 @@ import { ViewTransition } from 'react';
 
 import { Contact } from '@/components/home';
 import { SpotlightCard } from '@/components/motion';
-import { ArrowRight, Container } from '@/components/ui';
+import { ArrowRight, Container, MonoNumber } from '@/components/ui';
 import { allNotes } from '@/content/notes';
 import { person } from '@/content/site';
 import { notesGraph, serializeJsonLd } from '@/utils/json-ld';
@@ -33,7 +33,7 @@ export default function NotesPage() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(notesGraph()) }} />
         <Container className="pt-28 md:pt-36">
           <h1 className="type-display-2 text-ink">Notes</h1>
-          <p className="text-ink-muted mt-4 max-w-[46ch] text-lg">
+          <p className="text-ink-muted mt-4 max-w-[31.5em] text-lg">
             What I think about AI, software and the job market, with the numbers I checked.
           </p>
           <ul className="mt-10 flex flex-col gap-4">
@@ -56,7 +56,7 @@ export default function NotesPage() {
                   <div className="flex flex-col gap-3 p-6 md:min-h-72 md:p-8">
                     <p className="text-ink-muted text-sm">
                       {note.topic} &middot; <time dateTime={note.published}>{formatNoteDate(note.published)}</time>{' '}
-                      &middot; <span className="font-mono">{getNoteStats(note.slug).minutes}</span> min read
+                      &middot; <MonoNumber value={getNoteStats(note.slug).minutes} /> min read
                     </p>
                     <h2 className="type-h2 text-ink">
                       <Link

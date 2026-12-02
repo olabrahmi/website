@@ -32,7 +32,9 @@ export default function ClientCards() {
                   ))}
                 </ul>
               </div>
-              <p className="text-ink min-h-[2lh] max-w-[34ch] text-[1.0625rem] leading-snug">{project.card.summary}</p>
+              <p className="text-ink min-h-[2lh] max-w-[23.3em] text-[1.0625rem] leading-snug">
+                {project.card.summary}
+              </p>
               <ViewTransition name={`work-${project.slug}-metrics`} share="morph" default="none">
                 <div className="grid grid-cols-2 gap-4">
                   {project.metrics.slice(0, 2).map((metric) => (

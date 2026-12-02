@@ -36,7 +36,7 @@ export default function About() {
 
             // The last line carries the clip, so its column is wider: text and clip stay on one line.
             return (
-              <p key={line} className={cn('md:mx-auto', last ? 'max-w-[60ch]' : 'max-w-[36ch]')}>
+              <p key={line} className={cn('md:mx-auto', last ? 'max-w-[41.4em]' : 'max-w-[24.9em]')}>
                 {renderLine(line)}
                 {last && (
                   <>

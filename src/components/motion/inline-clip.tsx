@@ -10,6 +10,8 @@ import { usePlayWhenVisible } from '@/hooks/use-play-when-visible';
  * data-wipe makes it appear as a line sweeping left to right when it scrolls into view. Unlike the other reveals it
  * repeats: leaving the viewport resets it (hidden again, video back to 0:00), so the wipe and the clip replay on the
  * next visit. data-repeat tells RevealProvider to leave it alone.
+ * preload="none" means the browser has no size for it until it plays, so width, height and aspect-ratio carry the clip's
+ * own 362x152 ratio: without them it starts at the 2:1 video default and widens on play, pushing the words after it.
  * Decorative, so it is hidden from screen readers. It downloads and plays only while near the viewport, and never under reduced motion.
  */
 export default function InlineClip({ src }: { src: string }) {
@@ -54,7 +56,9 @@ export default function InlineClip({ src }: { src: string }) {
       loop
       playsInline
       preload="none"
-      className="mx-1 inline-block h-[1.6em] w-auto rounded-lg align-middle"
+      width={362}
+      height={152}
+      className="mx-1 inline-block aspect-[362/152] h-[1.6em] w-auto rounded-lg align-middle"
     />
   );
 }

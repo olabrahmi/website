@@ -1,0 +1,308 @@
+/*
+ * Fallback faces for Geist, DM Sans and JetBrains Mono (next/font's automatic fallbacks are turned off in
+ * fonts.config.ts). The fonts use display: optional, so on a slow first visit a page view can stay on these.
+ *
+ * Why: next/font sizes Arial from average English prose, and that missed this site's text: tight tracking, bold
+ * headings, short labels, digits. With these, a page on the fallback has the same sizes and line lengths.
+ *
+ * How: one face per weight range (Arial Bold for 600 and up), split by unicode-range into lowercase, capitals, digits
+ * and everything else (spaces, punctuation), because each group needs a different scale: DM Sans capitals are 9%
+ * narrower than Arial's, Geist digits 8% wider. size-adjust is the real font's width over Arial's for that group,
+ * measured in the browser; the ascent and descent overrides are rescaled so every face keeps the real font's line box.
+ * Result: each group within 0.1% of the real font.
+ *
+ * Re-measure if a font, weight or the body tracking changes.
+ */
+
+@font-face {
+  /* Geist 100-620, spaces, punctuation and anything else */
+  font-family: 'Geist Fallback Fitted';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 100 620;
+  size-adjust: 95.94%;
+  ascent-override: 104.76%;
+  descent-override: 30.75%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* Geist 100-620, digits */
+  font-family: 'Geist Fallback Fitted';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 100 620;
+  unicode-range: U+0030-0039;
+  size-adjust: 107.83%;
+  ascent-override: 93.21%;
+  descent-override: 27.36%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* Geist 100-620, capitals */
+  font-family: 'Geist Fallback Fitted';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 100 620;
+  unicode-range: U+0041-005A;
+  size-adjust: 97.52%;
+  ascent-override: 103.06%;
+  descent-override: 30.25%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* Geist 100-620, lowercase */
+  font-family: 'Geist Fallback Fitted';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 100 620;
+  unicode-range: U+0061-007A;
+  size-adjust: 101.06%;
+  ascent-override: 99.45%;
+  descent-override: 29.19%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* Geist 621-680, spaces, punctuation and anything else */
+  font-family: 'Geist Fallback Fitted';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 621 680;
+  size-adjust: 96.75%;
+  ascent-override: 103.88%;
+  descent-override: 30.49%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* Geist 621-680, digits */
+  font-family: 'Geist Fallback Fitted';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 621 680;
+  unicode-range: U+0030-0039;
+  size-adjust: 109.05%;
+  ascent-override: 92.17%;
+  descent-override: 27.05%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* Geist 621-680, capitals */
+  font-family: 'Geist Fallback Fitted';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 621 680;
+  unicode-range: U+0041-005A;
+  size-adjust: 98.39%;
+  ascent-override: 102.15%;
+  descent-override: 29.98%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* Geist 621-680, lowercase */
+  font-family: 'Geist Fallback Fitted';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 621 680;
+  unicode-range: U+0061-007A;
+  size-adjust: 102.36%;
+  ascent-override: 98.19%;
+  descent-override: 28.82%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* Geist 681-900, spaces, punctuation and anything else */
+  font-family: 'Geist Fallback Fitted';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 681 900;
+  size-adjust: 97.57%;
+  ascent-override: 103.01%;
+  descent-override: 30.24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* Geist 681-900, digits */
+  font-family: 'Geist Fallback Fitted';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 681 900;
+  unicode-range: U+0030-0039;
+  size-adjust: 110.28%;
+  ascent-override: 91.14%;
+  descent-override: 26.75%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* Geist 681-900, capitals */
+  font-family: 'Geist Fallback Fitted';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 681 900;
+  unicode-range: U+0041-005A;
+  size-adjust: 99.25%;
+  ascent-override: 101.27%;
+  descent-override: 29.72%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* Geist 681-900, lowercase */
+  font-family: 'Geist Fallback Fitted';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 681 900;
+  unicode-range: U+0061-007A;
+  size-adjust: 103.68%;
+  ascent-override: 96.94%;
+  descent-override: 28.45%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* DM Sans 100-450, spaces, punctuation and anything else */
+  font-family: 'DM Sans Fallback Fitted';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 100 450;
+  size-adjust: 97.4%;
+  ascent-override: 101.85%;
+  descent-override: 31.83%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* DM Sans 100-450, digits */
+  font-family: 'DM Sans Fallback Fitted';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 100 450;
+  unicode-range: U+0030-0039;
+  size-adjust: 102.6%;
+  ascent-override: 96.69%;
+  descent-override: 30.22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* DM Sans 100-450, capitals */
+  font-family: 'DM Sans Fallback Fitted';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 100 450;
+  unicode-range: U+0041-005A;
+  size-adjust: 93.41%;
+  ascent-override: 106.2%;
+  descent-override: 33.19%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* DM Sans 100-450, lowercase */
+  font-family: 'DM Sans Fallback Fitted';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 100 450;
+  unicode-range: U+0061-007A;
+  size-adjust: 105.62%;
+  ascent-override: 93.92%;
+  descent-override: 29.35%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* DM Sans 451-550, spaces, punctuation and anything else */
+  font-family: 'DM Sans Fallback Fitted';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 451 550;
+  size-adjust: 100.32%;
+  ascent-override: 98.88%;
+  descent-override: 30.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* DM Sans 451-550, digits */
+  font-family: 'DM Sans Fallback Fitted';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 451 550;
+  unicode-range: U+0030-0039;
+  size-adjust: 103.78%;
+  ascent-override: 95.59%;
+  descent-override: 29.87%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* DM Sans 451-550, capitals */
+  font-family: 'DM Sans Fallback Fitted';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 451 550;
+  unicode-range: U+0041-005A;
+  size-adjust: 95.04%;
+  ascent-override: 104.38%;
+  descent-override: 32.62%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* DM Sans 451-550, lowercase */
+  font-family: 'DM Sans Fallback Fitted';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 451 550;
+  unicode-range: U+0061-007A;
+  size-adjust: 108.11%;
+  ascent-override: 91.76%;
+  descent-override: 28.68%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* DM Sans 551-900, spaces, punctuation and anything else */
+  font-family: 'DM Sans Fallback Fitted';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 551 900;
+  size-adjust: 102.75%;
+  ascent-override: 96.54%;
+  descent-override: 30.17%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* DM Sans 551-900, digits */
+  font-family: 'DM Sans Fallback Fitted';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 551 900;
+  unicode-range: U+0030-0039;
+  size-adjust: 105.24%;
+  ascent-override: 94.26%;
+  descent-override: 29.46%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* DM Sans 551-900, capitals */
+  font-family: 'DM Sans Fallback Fitted';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 551 900;
+  unicode-range: U+0041-005A;
+  size-adjust: 95.56%;
+  ascent-override: 103.81%;
+  descent-override: 32.44%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* DM Sans 551-900, lowercase */
+  font-family: 'DM Sans Fallback Fitted';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 551 900;
+  unicode-range: U+0061-007A;
+  size-adjust: 101.22%;
+  ascent-override: 98%;
+  descent-override: 30.63%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  /* JetBrains Mono 100-900, spaces, punctuation and anything else */
+  font-family: 'JetBrains Mono Fallback Fitted';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 100 900;
+  size-adjust: 101.76%;
+  ascent-override: 100.24%;
+  descent-override: 29.48%;
+  line-gap-override: 0%;
+}
