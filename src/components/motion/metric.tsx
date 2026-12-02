@@ -22,9 +22,12 @@ interface MetricProps {
  *              below the fold?     swap the text to 0 (nobody sees it), wait for view
  *   in view ─▶ animate 0 → target once
  *
- * The number sits on top of an invisible copy of the final value, so the column never changes
- * width while counting (Cabinet Grotesk has no tabular figures).
+ * The number's box has a fixed width, computed from the final value: JetBrains Mono gives every character 0.6em and
+ * the tracking takes 0.08em off each, so the width is known before the font arrives. The arrow next to it stays put
+ * while the fallback font is showing, when the real font swaps in, and while the number counts up.
  */
+const MONO_ADVANCE_EM = 0.6 - 0.08;
+
 export default function Metric({ metric, size = 'lg', className }: MetricProps) {
   const live = useRef<HTMLSpanElement>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -74,16 +77,14 @@ export default function Metric({ metric, size = 'lg', className }: MetricProps) 
       <div className="flex items-baseline gap-1.5">
         <span
           aria-hidden="true"
+          style={{ width: `${[...metric.value].length * MONO_ADVANCE_EM}em` }}
           className={cn(
-            'inline-grid',
+            'inline-block whitespace-nowrap',
             size === 'lg' ? 'type-metric' : 'font-mono text-2xl leading-none font-bold tracking-[-0.08em]',
             metric.up ? 'text-pass' : 'text-ink',
           )}
         >
-          <span className="invisible col-start-1 row-start-1">{metric.value}</span>
-          <span ref={live} className="col-start-1 row-start-1">
-            {metric.value}
-          </span>
+          <span ref={live}>{metric.value}</span>
         </span>
         <span className="sr-only">{metric.value}</span>
         {metric.up && <ArrowUp aria-hidden="true" className="text-pass size-4 self-center" />}

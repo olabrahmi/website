@@ -23,7 +23,7 @@ export default function Contact() {
       </div>
       <Reveal>
         <Container className="relative pt-24 md:pt-36 md:text-center">
-          <h2 id="contact-heading" className="type-display-2 text-ink max-w-[16ch] md:mx-auto">
+          <h2 id="contact-heading" className="type-display-2 text-ink max-w-[11.1em] md:mx-auto">
             {contact.heading}
           </h2>
           <p className="text-ink-muted mt-4">{contact.body}</p>
