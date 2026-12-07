@@ -93,7 +93,9 @@ export default function NoteVotes({ slug }: { slug: string }) {
   ];
 
   return (
-    <section ref={root} aria-labelledby="note-vote-heading" className="flex flex-col gap-3">
+    // Fixed width and a two-line message slot: the longest message ("Thanks. Send it to someone...") wraps to two lines
+    // at this width, so nothing below or beside the widget moves when a message appears after a vote.
+    <section ref={root} aria-labelledby="note-vote-heading" className="flex w-[22rem] max-w-full flex-col gap-3">
       <h2 id="note-vote-heading" className="type-h3 text-ink">
         Was this note useful?
       </h2>
@@ -134,7 +136,7 @@ export default function NoteVotes({ slug }: { slug: string }) {
           );
         })}
       </div>
-      <p aria-live="polite" className="text-ink-muted min-h-6 text-[0.9375rem]">
+      <p aria-live="polite" className="text-ink-muted min-h-[2lh] text-[0.9375rem]">
         {unavailable && 'Votes are offline right now.'}
         {error}
         {!error && tally?.mine === 1 && 'Thanks. Send it to someone who is worried about their job.'}

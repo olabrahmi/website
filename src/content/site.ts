@@ -1,6 +1,14 @@
 import type { Capability, FaqItem, SocialLink, Testimonial } from './types';
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://labrahmi.me';
+/**
+ * The canonical origin for canonical links, og:url, the sitemap, robots, RSS, llms.txt and JSON-LD. labrahmi.me
+ * redirects to www.labrahmi.me (308), so the bare domain is rewritten to www even when the env var still says it: a
+ * canonical that points at a redirect sends search engines mixed signals. No trailing slash, so every URL built as
+ * `${siteUrl}/path` or `${siteUrl}#id` has none either.
+ */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.labrahmi.me')
+  .replace(/^(https?:\/\/)labrahmi\.me(?=[/:]|$)/, '$1www.labrahmi.me')
+  .replace(/\/+$/, '');
 
 export const person = {
   name: 'Oussama Labrahmi',

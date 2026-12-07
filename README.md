@@ -11,7 +11,7 @@
   </p>
 </p>
 
-Personal site and portfolio: [labrahmi.me](https://labrahmi.me). Home page, eight case studies (Shaza, Maya, PAYBACK,
+Personal site and portfolio: [labrahmi.me](https://www.labrahmi.me). Home page, eight case studies (Shaza, Maya, PAYBACK,
 Takeda, Descope, Charm Industrial, o1Labs, Akasec), light and dark themes.
 
 ## Stack
@@ -80,7 +80,7 @@ docs/plans       the redesign plan
 
 ## Deploying
 
-Deploys on Vercel. Set `NEXT_PUBLIC_SITE_URL`, and `DATABASE_URL` (Neon Postgres) for the note votes. Before the first deploy, read the `pnpm build` output: it lists metrics
+Deploys on Vercel. Set `NEXT_PUBLIC_SITE_URL` (`https://www.labrahmi.me`; the bare domain is rewritten to www), and `DATABASE_URL` (Neon Postgres) for the note votes. Before the first deploy, read the `pnpm build` output: it lists metrics
 that still need confirming.
 
 ## License
