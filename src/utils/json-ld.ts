@@ -4,8 +4,8 @@ import { capabilities, description, faq, person, siteUrl, socials } from '@/cont
 import type { CaseStudy, Note } from '@/content/types';
 
 export const ids = {
-  person: `${siteUrl}/#person`,
-  website: `${siteUrl}/#website`,
+  person: `${siteUrl}#person`,
+  website: `${siteUrl}#website`,
 };
 
 const personNode = {
@@ -65,14 +65,14 @@ export function homeGraph() {
       personNode,
       {
         '@type': 'ProfilePage',
-        '@id': `${siteUrl}/#profile`,
+        '@id': `${siteUrl}#profile`,
         url: siteUrl,
         mainEntity: { '@id': ids.person },
         isPartOf: { '@id': ids.website },
       },
       {
         '@type': 'FAQPage',
-        '@id': `${siteUrl}/#faq`,
+        '@id': `${siteUrl}#faq`,
         mainEntity: faq.items.map((item) => ({
           '@type': 'Question',
           name: item.question,
@@ -81,7 +81,7 @@ export function homeGraph() {
       },
       {
         '@type': 'ItemList',
-        '@id': `${siteUrl}/#work`,
+        '@id': `${siteUrl}#work`,
         itemListElement: allProjects.map((project, index) => ({
           '@type': 'ListItem',
           position: index + 1,
@@ -118,7 +118,7 @@ export function caseStudyGraph(project: CaseStudy) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
-          { '@type': 'ListItem', position: 2, name: 'Work', item: `${siteUrl}/#work` },
+          { '@type': 'ListItem', position: 2, name: 'Work', item: `${siteUrl}#work` },
           { '@type': 'ListItem', position: 3, name: project.name, item: url },
         ],
       },

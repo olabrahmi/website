@@ -48,8 +48,9 @@ oussama@labrahmi.me. Do not link Bejamas case studies or cite Bejamas as a sourc
   id and table of contents come from the text. Read time and contents are read from the source at build time
   (`src/utils/notes.ts`). Every claim links to its source, `shortAnswer` is 40 to 60 words, and FAQ answers are 20 to 35.
 - Note votes: `src/app/api/notes/[slug]/votes/route.ts`, Neon Postgres table `note_votes`, `DATABASE_URL` in the
-  environment. One vote per anonymous `note_voter` cookie, 30 writes an hour per hashed IP. Without the variable or the
-  database the widget hides itself. Counts load only when the widget is near the screen, so most visits don't wake the
+  environment. One vote per anonymous `note_voter` cookie, 30 writes an hour per hashed IP. Without the variable at build
+  time the page does not render the widget. If the database fails at runtime the widget keeps its size, disables its
+  buttons and says votes are offline (collapsing it would move the questions below while someone reads). Counts load only when the widget is near the screen, so most visits don't wake the
   database.
 - Case study page: `src/app/work/[slug]/page.tsx`. Sections hide themselves when empty (no hard parts, no metrics, fewer
   than three sections means no section index).
@@ -66,6 +67,14 @@ oussama@labrahmi.me. Do not link Bejamas case studies or cite Bejamas as a sourc
   numbers in projects only (metric values, read time). Base rules point at `var(--font-geist)`, `var(--font-dm-sans)`,
   `var(--font-jetbrains)` directly. `@theme inline` does not emit `--font-display` or `--font-sans` as CSS variables, so
   never reference those inside plain CSS.
+- **Layout stability (no shifts on a slow connection):** fonts are `display: 'optional'` and all three preloaded, so a
+  font that arrives late is never swapped in. The fallbacks are fitted to the site's own text in
+  `src/base/styles/font-fallbacks.css` (per weight, split into lowercase, capitals, digits and the rest); re-measure if a
+  font, weight or the tracking changes. Never size boxes in `ch` (it is the "0" of whichever font is showing, so it
+  changes with the font); use `em`. DM Sans from Google has no tabular figures, so `tabular-nums` does nothing: give a
+  changing number a fixed box (`LocalTime` digit cells, the vote count `min-w`). JetBrains Mono is 0.6em per character,
+  so mono numbers get a width from their length (`Metric`, `MonoNumber` for "6 min read"). Media gets its size before it
+  loads (`InlineClip` has `width`, `height` and `aspect-ratio`).
 - **Type roles** are `type-display-1`, `type-display-2`, `type-h2`, `type-h3`, `type-metric`, `type-eyebrow`. They are
   named outside the `text-` namespace on purpose: `tailwind-merge` treats unknown `text-*` classes as colors and drops
   them next to a real `text-*` color.
@@ -93,7 +102,7 @@ oussama@labrahmi.me. Do not link Bejamas case studies or cite Bejamas as a sourc
   hero every frame (`background-position` under `filter: blur`, `mix-blend-difference` and `background-attachment:
 fixed`: about 107ms of GPU and 700ms of main-thread work per 3s). Do not bring those back. The current one measures the
   same as no aurora at all. A flat single-layer version was tried and looked much worse, so keep the layered look.
-- **Logo strip:** centered, no borders, three slots, one swap every 3s with blur and fade. Logos keep their own colors
+- **Logo strip:** centered, no borders, three fixed-width slots at every size (so a swap never moves the other logos), one swap every 3s with blur and fade. Logos keep their own colors
   (no grayscale, no dimming). No progress indicator: the owner tried one and did not like it.
 - **Page transitions:** `<ViewTransition>` with `Link transitionTypes`. Cards' logos and metrics morph into the case study
   header. Header and footer keep their own `view-transition-name`.
@@ -151,6 +160,10 @@ Dark from 19:00 to 06:59 (visitor's clock), light otherwise, until the visitor p
   (Email, GitHub, LinkedIn; no X, the owner does not use it). The clock reads "Local Time: 02:58:28 PM" (12-hour, in GMT).
   The hero status line says GMT too.
 - `next/font/google` needs network at build time.
+- **Canonical host is `www.labrahmi.me`.** The bare domain 308-redirects to www, so `siteUrl` (`src/content/site.ts`)
+  rewrites `labrahmi.me` to www even if `NEXT_PUBLIC_SITE_URL` says otherwise. Canonicals are relative paths resolved
+  against `metadataBase`; never hard-code the origin elsewhere. No trailing slash anywhere: `siteUrl` has none, paths are
+  `${siteUrl}/path`, and JSON-LD ids are `${siteUrl}#person`, not `/#person`.
 - **Do not turn on `experimental.inlineCss`.** Tried it: the HTML grows from 22KB to 65KB gzipped (Next duplicates the CSS in
   its streaming payload) to save one 14KB stylesheet request. The single CSS file stays external. Lighthouse also
   flags Next's own framework chunk for "legacy JavaScript" (a guarded polyfill module); there is no supported switch.

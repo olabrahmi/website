@@ -25,7 +25,9 @@ function applyVote(tally: Tally, next: Vote): Tally {
 
 /**
  * Upvote and downvote. The page is static, so counts come from the API, and only once the widget is close to the
- * screen: most visits should not wake the database. It hides itself when the database is not available.
+ * screen: most visits should not wake the database. The page only renders it when DATABASE_URL is set at build time.
+ * If the database fails at runtime it keeps its size (buttons disabled, a note in the message line) instead of
+ * collapsing, because by then the visitor is reading right next to it and everything below would jump.
  */
 export default function NoteVotes({ slug }: { slug: string }) {
   const [tally, setTally] = useState<Tally | null>(null);
@@ -61,8 +63,6 @@ export default function NoteVotes({ slug }: { slug: string }) {
     return () => observer.disconnect();
   }, [endpoint]);
 
-  if (unavailable) return null;
-
   const vote = async (value: 1 | -1) => {
     const previous = tally ?? { up: 0, down: 0, mine: 0 as Vote };
     const next: Vote = previous.mine === value ? 0 : value;
@@ -93,7 +93,9 @@ export default function NoteVotes({ slug }: { slug: string }) {
   ];
 
   return (
-    <section ref={root} aria-labelledby="note-vote-heading" className="flex flex-col gap-3">
+    // Fixed width and a two-line message slot: the longest message ("Thanks. Send it to someone...") wraps to two lines
+    // at this width, so nothing below or beside the widget moves when a message appears after a vote.
+    <section ref={root} aria-labelledby="note-vote-heading" className="flex w-[22rem] max-w-full flex-col gap-3">
       <h2 id="note-vote-heading" className="type-h3 text-ink">
         Was this note useful?
       </h2>
@@ -106,10 +108,11 @@ export default function NoteVotes({ slug }: { slug: string }) {
               key={value}
               type="button"
               onClick={() => vote(value)}
+              disabled={unavailable}
               aria-pressed={active}
               aria-label={count === undefined ? label : `${label}, ${count} so far`}
               className={cn(
-                'border-rule inline-flex h-11 min-w-20 cursor-pointer items-center justify-center gap-2 rounded-full border px-4 font-medium',
+                'border-rule inline-flex h-11 min-w-20 cursor-pointer items-center justify-center gap-2 rounded-full border px-4 font-medium disabled:cursor-default disabled:opacity-50',
                 'transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.96] motion-reduce:transition-none',
                 active
                   ? 'bg-accent-soft text-accent border-accent/40'
@@ -117,14 +120,24 @@ export default function NoteVotes({ slug }: { slug: string }) {
               )}
             >
               <Icon className="size-4" />
-              <span className={cn('tabular-nums transition-opacity duration-150', count === undefined && 'opacity-0')}>
+              {/*
+                Room for three digits, in em because DM Sans has no tabular figures: the button is the same width for
+                0 and 999, so counts loading or a vote never resize it.
+              */}
+              <span
+                className={cn(
+                  'min-w-[2.1em] text-left transition-opacity duration-150',
+                  count === undefined && 'opacity-0',
+                )}
+              >
                 {count ?? 0}
               </span>
             </button>
           );
         })}
       </div>
-      <p aria-live="polite" className="text-ink-muted min-h-6 text-[0.9375rem]">
+      <p aria-live="polite" className="text-ink-muted min-h-[2lh] text-[0.9375rem]">
+        {unavailable && 'Votes are offline right now.'}
         {error}
         {!error && tally?.mine === 1 && 'Thanks. Send it to someone who is worried about their job.'}
         {!error && tally?.mine === -1 && (

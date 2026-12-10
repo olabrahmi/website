@@ -34,7 +34,7 @@ export default function AgentCards() {
                 <h4 className="type-h3 text-ink text-2xl">{project.name}</h4>
                 <span className="type-eyebrow text-ink-faint">Agent</span>
               </div>
-              <p className="text-ink max-w-[34ch] text-lg leading-snug">{project.card.summary}</p>
+              <p className="text-ink max-w-[23.3em] text-lg leading-snug">{project.card.summary}</p>
               {project.metrics.length > 0 && (
                 <div className="grid grid-cols-2 gap-4">
                   {project.metrics.slice(0, 2).map((metric) => (

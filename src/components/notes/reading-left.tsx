@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
+import { MonoNumber } from '@/components/ui';
+
 /** "3 min left". Reads the position of the article on scroll, and only re-renders when the minute changes. */
 export default function ReadingLeft({ minutes, target }: { minutes: number; target: string }) {
   const [left, setLeft] = useState(minutes);
@@ -37,7 +39,7 @@ export default function ReadingLeft({ minutes, target }: { minutes: number; targ
     <p className="text-ink-muted px-3 text-sm">
       {left > 0 ? (
         <>
-          <span className="font-mono">{left}</span> min left
+          <MonoNumber value={left} /> min left
         </>
       ) : (
         'Thanks for reading'

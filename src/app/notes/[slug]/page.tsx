@@ -6,13 +6,14 @@ import { ViewTransition } from 'react';
 
 import { Contact } from '@/components/home';
 import { NoteShare, NoteVotes, ReadingLeft } from '@/components/notes';
-import { ArrowLeft, Button, Container } from '@/components/ui';
+import { ArrowLeft, Button, Container, MonoNumber } from '@/components/ui';
 import { EmailIcon } from '@/components/ui/social-icons';
 import { CaseToc } from '@/components/work';
 import { allNotes, getNote } from '@/content/notes';
 import { hero, person, siteUrl } from '@/content/site';
 import { noteGraph, serializeJsonLd } from '@/utils/json-ld';
 import { formatNoteDate, getNoteStats } from '@/utils/notes';
+import { votesAvailable } from '@/utils/votes';
 
 export const dynamicParams = false;
 
@@ -79,7 +80,7 @@ export default async function NotePage({ params }: PageProps<'/notes/[slug]'>) {
 
             <header className="mt-5">
               <p className="type-eyebrow text-accent">{note.topic}</p>
-              <h1 className="type-display-2 text-ink mt-4 max-w-[20ch]">{note.title}</h1>
+              <h1 className="type-display-2 text-ink mt-4 max-w-[13.9em]">{note.title}</h1>
               <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
                 <p className="text-ink-muted text-[0.9375rem]">
                   By{' '}
@@ -87,7 +88,7 @@ export default async function NotePage({ params }: PageProps<'/notes/[slug]'>) {
                     {person.name}
                   </Link>{' '}
                   &middot; <time dateTime={note.published}>{formatNoteDate(note.published)}</time> &middot;{' '}
-                  <span className="font-mono">{minutes}</span> min read
+                  <MonoNumber value={minutes} /> min read
                 </p>
                 <NoteShare url={`${siteUrl}/notes/${note.slug}`} title={note.title} />
               </div>
@@ -124,7 +125,7 @@ export default async function NotePage({ params }: PageProps<'/notes/[slug]'>) {
                 </div>
 
                 <div className="border-rule mt-12 flex flex-wrap items-start justify-between gap-6 border-t pt-8">
-                  <NoteVotes slug={note.slug} />
+                  {votesAvailable() && <NoteVotes slug={note.slug} />}
                   <div className="flex flex-col gap-3">
                     <p className="type-h3 text-ink">Share it</p>
                     <NoteShare url={`${siteUrl}/notes/${note.slug}`} title={note.title} />
@@ -180,7 +181,7 @@ export default async function NotePage({ params }: PageProps<'/notes/[slug]'>) {
                 <footer className="border-rule bg-surface mt-14 flex flex-col gap-4 rounded-2xl border p-5 md:p-6">
                   <div>
                     <p className="type-h3 text-ink">Written by {person.name}</p>
-                    <p className="text-ink-muted mt-2 max-w-[56ch]">{hero.subline}</p>
+                    <p className="text-ink-muted mt-2 max-w-[38.3em]">{hero.subline}</p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2.5">
                     <Button href={`mailto:${person.email}`} size="sm">

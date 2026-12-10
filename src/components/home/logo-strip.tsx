@@ -76,18 +76,14 @@ export default function LogoStrip({ sources }: { sources: Record<string, LogoSou
         </ul>
         <div
           aria-hidden="true"
-          className="text-ink-muted flex w-full flex-nowrap items-center gap-x-6 md:grid md:grid-cols-[repeat(3,10rem)] md:justify-center md:gap-x-2"
+          className="text-ink-muted grid w-full grid-cols-3 items-center gap-x-6 md:grid-cols-[repeat(3,10rem)] md:justify-center md:gap-x-2"
         >
+          {/* Three fixed columns at every width: a swap never changes a slot's width, so the other logos stay put. */}
           {cycles.map((cycle, slot) => {
             const index = (slot + SLOTS * cycle) % logoNames.length;
 
             return (
-              <motion.div
-                layout
-                transition={{ duration: reduce ? 0.2 : 0.45, ease: [0.23, 1, 0.32, 1] }}
-                key={slot}
-                className="relative flex h-11 min-w-0 items-center md:justify-center"
-              >
+              <div key={slot} className="relative flex h-11 min-w-0 items-center md:justify-center">
                 <AnimatePresence initial={false} mode="popLayout">
                   <motion.div
                     key={logoNames[index]}
@@ -108,7 +104,7 @@ export default function LogoStrip({ sources }: { sources: Record<string, LogoSou
                     />
                   </motion.div>
                 </AnimatePresence>
-              </motion.div>
+              </div>
             );
           })}
         </div>

@@ -6,7 +6,7 @@ import { ViewTransition } from 'react';
 import { Contact } from '@/components/home';
 import { ProjectMark, hasProjectMark } from '@/components/logos';
 import { MetricBand } from '@/components/motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Button, Container, Tag, TextLink } from '@/components/ui';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Button, Container, MonoNumber, Tag, TextLink } from '@/components/ui';
 import {
   ArchitectureDiagram,
   BeforeAfter,
@@ -93,7 +93,7 @@ export default async function WorkPage({ params }: PageProps<'/work/[slug]'>) {
               All work
             </Link>
             <p className="text-ink-muted text-sm">
-              <span className="font-mono">{minutes}</span> min read
+              <MonoNumber value={minutes} /> min read
             </p>
           </div>
 
@@ -104,7 +104,7 @@ export default async function WorkPage({ params }: PageProps<'/work/[slug]'>) {
               </ViewTransition>
             )}
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-8">
-              <h1 className="type-display-2 text-ink max-w-[20ch]">{project.title}</h1>
+              <h1 className="type-display-2 text-ink max-w-[13.9em]">{project.title}</h1>
               {sites.length === 1 && (
                 <Button href={sites[0].href} className="shrink-0 self-start md:self-auto">
                   Visit live site
@@ -130,7 +130,7 @@ export default async function WorkPage({ params }: PageProps<'/work/[slug]'>) {
             </ViewTransition>
           )}
 
-          <p className="text-ink mt-8 max-w-[60ch] text-lg leading-relaxed">{project.shortVersion}</p>
+          <p className="text-ink mt-8 max-w-[41em] text-lg leading-relaxed">{project.shortVersion}</p>
 
           {project.media.hero && (
             <MediaFrame
@@ -156,7 +156,7 @@ export default async function WorkPage({ params }: PageProps<'/work/[slug]'>) {
             <div className={showToc ? 'mt-8 lg:mt-0' : undefined}>
               {project.context && (
                 <CaseSection id="context" title="Context">
-                  <p className="max-w-[60ch]">{project.context}</p>
+                  <p className="max-w-[41em]">{project.context}</p>
                 </CaseSection>
               )}
 
@@ -199,7 +199,7 @@ export default async function WorkPage({ params }: PageProps<'/work/[slug]'>) {
               </CaseSection>
 
               <CaseSection id="architecture" title="How it's built">
-                <p className="max-w-[60ch]">{project.howItsBuilt}</p>
+                <p className="max-w-[41em]">{project.howItsBuilt}</p>
                 <ArchitectureDiagram diagram={project.diagram} name={project.name} />
               </CaseSection>
 
@@ -223,7 +223,7 @@ export default async function WorkPage({ params }: PageProps<'/work/[slug]'>) {
 
               {project.next && (
                 <CaseSection id="next" title="What's next">
-                  <p className="max-w-[60ch]">{project.next}</p>
+                  <p className="max-w-[41em]">{project.next}</p>
                 </CaseSection>
               )}
 
